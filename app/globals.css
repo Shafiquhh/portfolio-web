@@ -1,0 +1,556 @@
+@import "tailwindcss";
+
+:root {
+  /* ── Circuit Realm 3D — Core palette ── */
+  --bg-base: #080511;
+  --accent-violet: #c084fc;
+  --accent-violet-dim: #a855f7;
+  --accent-teal: #2dd4bf;
+  --accent-amber: #fbbf24;
+
+  --ink: #f0eaff;
+  --ink-muted: #b9aed4;
+  --ink-faint: #6b5f8a;
+
+  --glass-bg: rgba(16, 9, 30, 0.72);
+  --glass-border: rgba(168, 85, 247, 0.22);
+  --glass-border-hover: rgba(192, 132, 252, 0.55);
+
+  /* ── Legacy aliases (NotesSummarizerDemo compatibility) ── */
+  --bg-deep: #080511;
+  --bg-surface: rgba(23, 15, 38, 0.65);
+  --bg-surface-raised: rgba(32, 20, 52, 0.8);
+  --line: rgba(168, 85, 247, 0.22);
+  --line-soft: rgba(139, 92, 246, 0.12);
+  --violet: #a855f7;
+  --violet-bright: #c084fc;
+  --teal: #2dd4bf;
+  --amber: #fbbf24;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background: #080511;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #080511;
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #c084fc;
+  color: #080511;
+}
+
+:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
+
+/* ── Custom page scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080511;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 132, 252, 0.6);
+}
+
+/* ── Custom card inner scrollbar ── */
+.custom-card-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-card-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 8, 30, 0.4);
+  border-radius: 4px;
+}
+.custom-card-scroll::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 4px;
+}
+.custom-card-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 132, 252, 0.7);
+}
+
+/* ── Animations ── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.85); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.pulse {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.floating {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-24px) scale(1.04); }
+}
+@keyframes float-orb-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(20px) scale(0.96); }
+}
+@keyframes float-orb-med {
+  0%, 100% { transform: translateX(0px) scale(1); }
+  50% { transform: translateX(-16px) scale(1.06); }
+}
+
+.float-orb {
+  animation: float-orb 12s ease-in-out infinite;
+}
+.float-orb-slow {
+  animation: float-orb-slow 16s ease-in-out infinite;
+}
+.float-orb-med {
+  animation: float-orb-med 10s ease-in-out infinite;
+}
+
+/* NotesSummarizerDemo textarea focus ring */
+textarea:focus {
+  border-color: rgba(192, 132, 252, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.15);
+}
+
+/* ── Diamond Glow Link & Action Effects ── */
+@keyframes diamond-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(270%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes diamond-pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 1px 1px rgba(255, 255, 255, 0.9),
+      0 0 6px 1px rgba(224, 242, 254, 0.6),
+      0 0 12px 1.5px rgba(56, 189, 248, 0.25),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px rgba(56, 189, 248, 0.35);
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+  50% {
+    box-shadow:
+      0 0 1.5px 1px #ffffff,
+      0 0 9px 1.5px rgba(224, 242, 254, 0.8),
+      0 0 16px 2px rgba(56, 189, 248, 0.35),
+      inset 0 1px 3px rgba(255, 255, 255, 1),
+      inset 0 -1px 3px rgba(56, 189, 248, 0.45);
+    border-color: #ffffff;
+  }
+}
+
+@keyframes diamond-sparkle-spin {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 5px rgba(56, 189, 248, 0.6));
+  }
+  50% {
+    transform: scale(1.18) rotate(10deg);
+    filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 8px rgba(186, 230, 253, 0.8));
+  }
+}
+
+.diamond-glow-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 14px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(224, 242, 254, 0.06) 40%, rgba(56, 189, 248, 0.12) 100%) !important;
+  border: 1.2px solid rgba(255, 255, 255, 0.85) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body), 'Inter', system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.02em !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  animation: diamond-pulse-glow 3.2s ease-in-out infinite !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease !important;
+  will-change: transform, box-shadow !important;
+  text-shadow: 0 0 2px #ffffff, 0 0 6px rgba(224, 242, 254, 0.6) !important;
+}
+
+.diamond-glow-link:hover {
+  transform: translateY(-1.5px) scale(1.02) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(224, 242, 254, 0.12) 40%, rgba(56, 189, 248, 0.18) 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 2px 1px #ffffff,
+    0 0 10px 2px rgba(224, 242, 254, 0.85),
+    0 0 18px 2.5px rgba(56, 189, 248, 0.45),
+    inset 0 0 8px rgba(255, 255, 255, 0.6) !important;
+  animation: none !important;
+}
+
+.diamond-glow-link .diamond-sweep-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 30%, rgba(255, 255, 255, 0.85) 50%, rgba(186, 230, 253, 0.6) 70%, transparent 100%);
+  pointer-events: none;
+  animation: diamond-sweep 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.diamond-glow-link .diamond-facet-icon {
+  animation: diamond-sparkle-spin 3.2s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Golden Diamond Glow for Summarizer interactive demo action ── */
+@keyframes golden-diamond-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 1px 1px #ffffff,
+      0 0 6px 1px rgba(254, 240, 138, 0.6),
+      0 0 12px 1.5px rgba(251, 191, 36, 0.25),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px rgba(251, 191, 36, 0.35);
+    border-color: rgba(254, 240, 138, 0.85);
+  }
+  50% {
+    box-shadow:
+      0 0 1.5px 1px #ffffff,
+      0 0 9px 1.5px rgba(254, 240, 138, 0.8),
+      0 0 16px 2px rgba(251, 191, 36, 0.35),
+      inset 0 1px 3px rgba(255, 255, 255, 1),
+      inset 0 -1px 3px rgba(251, 191, 36, 0.45);
+    border-color: #ffffff;
+  }
+}
+
+.diamond-glow-amber {
+  position: relative !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  animation: golden-diamond-pulse 3.2s ease-in-out infinite !important;
+  border: 1.2px solid rgba(254, 240, 138, 0.85) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(254, 240, 138, 0.08) 40%, rgba(251, 191, 36, 0.16) 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body), 'Inter', system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  text-shadow: 0 0 2px #ffffff, 0 0 6px rgba(254, 240, 138, 0.6) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+  cursor: pointer !important;
+}
+
+.diamond-glow-amber:hover {
+  transform: translateY(-1.5px) scale(1.02) !important;
+  box-shadow:
+    0 0 2px 1px #ffffff,
+    0 0 10px 2px rgba(254, 240, 138, 0.85),
+    0 0 18px 2.5px rgba(251, 191, 36, 0.45),
+    inset 0 0 8px rgba(255, 255, 255, 0.6) !important;
+  animation: none !important;
+}
+
+.diamond-glow-amber .diamond-sweep-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 30%, rgba(255, 255, 255, 0.85) 50%, rgba(254, 240, 138, 0.6) 70%, transparent 100%);
+  pointer-events: none;
+  animation: diamond-sweep 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse, .floating, .diamond-glow-link, .diamond-glow-amber, .diamond-sweep-beam, .diamond-facet-icon { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE RESPONSIVE OVERRIDES (< 640px)
+───────────────────────────────────────────── */
+
+/* Utility toggles used by JSX className props */
+.hidden { display: none !important; }
+.sm\:flex  { display: none; }
+.sm\:block { display: none; }
+.sm\:inline { display: none; }
+.sm\:inline-flex { display: none; }
+.sm\:hidden { display: inline !important; }
+
+@media (min-width: 640px) {
+  .sm\:flex  { display: flex !important; }
+  .sm\:block { display: block !important; }
+  .sm\:inline { display: inline !important; }
+  .sm\:inline-flex { display: inline-flex !important; }
+  .sm\:hidden { display: none !important; }
+}
+
+/* ── Hero Section ── */
+@media (max-width: 639px) {
+  /* Hero outer padding */
+  #hero {
+    padding: 20px 18px 28px !important;
+    min-height: 100svh;
+  }
+
+  /* Headline container */
+  #hero > div[style] {
+    padding: 24px 0 12px !important;
+  }
+
+  /* Hero footer / bottom meta grid */
+  #hero > footer {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    padding-top: 14px !important;
+  }
+
+  #hero > footer > div:nth-child(3) {
+    display: none !important;
+  }
+}
+
+/* ── Project Deck Section ── */
+@media (max-width: 639px) {
+  #projects {
+    padding: 36px 16px 60px !important;
+  }
+
+  /* Stack left+right columns vertically */
+  #projects > div > div:first-child {
+    position: static !important;
+    top: unset !important;
+  }
+
+  /* Deck wrapper headroom so stacked ghost cards peek cleanly */
+  .deck-column-wrapper {
+    margin-top: 16px !important;
+    padding-top: 34px !important;
+  }
+
+  .deck-stage-container {
+    height: 560px !important;
+  }
+
+  /* Strict uniform card height on mobile to preserve desktop card proportions */
+  .project-card-box {
+    height: 560px !important;
+    min-height: 560px !important;
+    padding: 18px 16px !important;
+  }
+
+  /* Stacked ghost cards: visible top peek with card title just like desktop */
+  .project-card-ghost-1 {
+    top: -15px !important;
+    left: 8px !important;
+    right: 8px !important;
+    height: 70px !important;
+    padding: 6px 14px !important;
+    align-items: flex-start !important;
+  }
+
+  .project-card-ghost-2 {
+    top: -29px !important;
+    left: 16px !important;
+    right: 16px !important;
+    height: 70px !important;
+    padding: 6px 14px !important;
+    align-items: flex-start !important;
+  }
+
+  /* Status badge: single-line crisp badge */
+  .project-status-badge {
+    white-space: nowrap !important;
+    font-size: 9.5px !important;
+    padding: 2px 7px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Console bar at bottom of deck: single horizontal line just like desktop */
+  .deck-console-bar {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+  }
+}
+
+/* ── Footer ── */
+@media (max-width: 639px) {
+  main > footer {
+    padding: 28px 18px 40px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  main > footer > div:last-child {
+    gap: 18px !important;
+  }
+}
+
+/* ── Manifesto headline text ── */
+@media (max-width: 639px) {
+  #manifesto h2 {
+    font-size: clamp(26px, 7vw, 36px) !important;
+  }
+}
+
+/* ── Touch-friendly tap targets ── */
+@media (max-width: 639px) {
+  .diamond-glow-link,
+  .diamond-glow-amber {
+    padding: 8px 14px !important;
+    font-size: 11px !important;
+  }
+
+  button {
+    min-height: 36px;
+  }
+}
+
+/* ── Tablet (640px – 1023px) ── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #hero {
+    padding: 24px 28px 36px !important;
+  }
+
+  #projects {
+    padding: 50px 28px 80px !important;
+  }
+
+  main > footer {
+    padding: 32px 28px 50px !important;
+  }
+}
+
+/* ── Optical Burn & Grand Unlock Easter Egg Animations ── */
+@keyframes emberFlicker {
+  0%, 100% {
+    color: #ffbe3b;
+    text-shadow:
+      0 0 6px #ff3b00,
+      0 0 14px #ff7b00,
+      0 0 24px rgba(255, 69, 0, 0.85),
+      0 0 38px rgba(255, 140, 0, 0.55);
+    filter: drop-shadow(0 0 8px rgba(255, 80, 0, 0.9));
+  }
+  50% {
+    color: #ffd074;
+    text-shadow:
+      0 0 8px #ff5500,
+      0 0 18px #ff9500,
+      0 0 30px rgba(255, 85, 0, 0.95),
+      0 0 45px rgba(255, 170, 0, 0.7);
+    filter: drop-shadow(0 0 12px rgba(255, 110, 0, 1));
+  }
+}
+
+@keyframes solarSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes solarSpinRev {
+  0% { transform: translate(-50%, -50%) rotate(360deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes solarPulseCore {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 12px #fff, 0 0 24px #f59e0b, 0 0 36px #ef4444;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.35);
+    box-shadow: 0 0 18px #fff, 0 0 36px #fbbf24, 0 0 54px #f97316;
+  }
+}
+
+@keyframes shockwavePulse {
+  0% {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+@keyframes rainbowCoronaSpin {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.burned-char-amber {
+  animation: emberFlicker 1.8s ease-in-out infinite alternate !important;
+}
+
+
