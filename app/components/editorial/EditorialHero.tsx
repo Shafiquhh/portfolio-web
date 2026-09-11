@@ -608,6 +608,7 @@ export default function EditorialHero() {
             INDIA
           </p>
           <p
+            suppressHydrationWarning
             style={{
               fontFamily: 'Inter, system-ui, sans-serif',
               fontSize: '10px',
