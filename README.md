@@ -22,8 +22,7 @@ is embedded and actually works, calling Gemini through a serverless API route.
 3. Run locally:
    ```bash
    npm run dev
-   ```
-
+   ``
 ## Deploying (Vercel)
 
 1. Push this repo to GitHub (the `.env.local` file is gitignored, so your
