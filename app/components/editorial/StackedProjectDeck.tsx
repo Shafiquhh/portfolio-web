@@ -52,8 +52,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Notes Summarizer',
     tagline: 'Paste your notes, get taught the topic back',
     description:
-      'Condenses dense documentation and lectures into bullet-point briefs and actionable study checklists. Built on Gemini Flash free tier with automatic 429 backoff and strict rate shielding.',
-    stack: ['Google Gemini Flash', 'Next.js App Router', 'Tailwind', 'Rate Shield'],
+      'Condenses dense documentation and lectures into bullet-point briefs and actionable study checklists. Built on Gemini 3.5 Flash-Lite with automatic 429 backoff and strict rate shielding.',
+    stack: ['Gemini 3.5 Flash-Lite', 'Next.js App Router', 'Tailwind', 'Rate Shield'],
     color: '#fbbf24',
     accentRgb: '251, 191, 36',
     statusBadge: 'LIVE EMBEDDED DEMO',

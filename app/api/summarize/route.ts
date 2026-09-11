@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const words = text.split(/\s+/).filter(Boolean).length;
     const cleanSnippet = text.replace(/\n+/g, ' ').slice(0, 140);
     const summary =
-      `[OFFLINE DEMO MODE • Configure GEMINI_API_KEY in .env.local for live Gemini 2.5 Flash API]\n\n` +
+      `[OFFLINE DEMO MODE • Configure GEMINI_API_KEY in .env.local for live Gemini 3.5 Flash-Lite API]\n\n` +
       `Here is the core breakdown of the material (${words} words analyzed):\n\n` +
       `• Central Mechanism:\n  "${cleanSnippet}..."\n\n` +
       `• Teacher's Core Insight:\n  This topic hinges on understanding how energy, information, or state transitions across distinct boundary layers. Rather than memorizing every single term, focus on the cause-and-effect relationship between the initial trigger and the resulting state.\n\n` +
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       text;
 
     const response = await client.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: prompt,
     });
 

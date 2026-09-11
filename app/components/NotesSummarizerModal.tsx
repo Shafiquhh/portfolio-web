@@ -220,7 +220,7 @@ export default function NotesSummarizerModal({ isOpen, onClose }: NotesSummarize
                 textTransform: 'uppercase',
               }}
             >
-              GEMINI FLASH v1.0 — NEURAL TEXT CONDENSER [TTY-2]
+              GEMINI 3.5 FLASH-LITE — NEURAL TEXT CONDENSER [TTY-2]
             </span>
           </div>
 
@@ -281,7 +281,7 @@ export default function NotesSummarizerModal({ isOpen, onClose }: NotesSummarize
               SYSTEM: ONLINE
             </span>
             <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
-            <span style={{ color: '#fbbf24' }}>ENGINE: gemini-2.5-flash</span>
+            <span style={{ color: '#fbbf24' }}>ENGINE: gemini-3.5-flash-lite</span>
             <span style={{ color: 'rgba(255,255,255,0.2)' }} className="sm:inline hidden">|</span>
             <span className="sm:inline hidden" style={{ color: '#38bdf8' }}>RATE SHIELD: 429 BACKOFF</span>
           </div>
@@ -454,7 +454,7 @@ export default function NotesSummarizerModal({ isOpen, onClose }: NotesSummarize
                 transition: 'all 0.15s ease',
               }}
             >
-              {loading ? '⚡ RUNNING GEMINI FLASH...' : '⚡ EXECUTE CONDENSER'}
+              {loading ? '⚡ RUNNING GEMINI 3.5 FLASH-LITE...' : '⚡ EXECUTE CONDENSER'}
             </button>
           </div>
 
@@ -475,7 +475,7 @@ export default function NotesSummarizerModal({ isOpen, onClose }: NotesSummarize
               }}
             >
               <span style={{ animation: 'crtBlink 0.8s infinite' }}>█</span>
-              <span>PARSING TOKEN STREAM VIA GEMINI 2.5 FLASH WITH RATE SHIELD...</span>
+              <span>PARSING TOKEN STREAM VIA GEMINI 3.5 FLASH-LITE WITH RATE SHIELD...</span>
             </div>
           )}
 
