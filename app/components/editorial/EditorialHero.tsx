@@ -237,19 +237,15 @@ export function HeadlineTypography({
     >
       {/* Line 1: 'Creative' (Sans) + 'software' (Warm Golden Italic Serif) */}
       <div
+        className="hero-headline-line-1"
         style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'flex-start',
-          gap: 'clamp(8px, 2.2vw, 36px)',
           lineHeight: 0.98,
-          flexWrap: 'nowrap',
         }}
       >
         <span
+          className="hero-word-creative"
           style={{
             fontFamily: 'Inter, system-ui, sans-serif',
-            fontSize: 'clamp(44px, 12vw, 140px)',
             fontWeight: 600,
             letterSpacing: '-0.04em',
             color: '#f8fafc',
@@ -260,11 +256,11 @@ export function HeadlineTypography({
         </span>
 
         <span
+          className="hero-word-software"
           style={{
             fontFamily: 'Fraunces, Georgia, serif',
             fontStyle: 'italic',
             fontWeight: 400,
-            fontSize: 'clamp(32px, 8.8vw, 106px)',
             color: '#e5a84b',
             letterSpacing: '-0.02em',
             textShadow: isLens ? undefined : '0 0 40px rgba(229, 168, 75, 0.25)',
@@ -276,18 +272,15 @@ export function HeadlineTypography({
 
       {/* Line 2: 'developer' (Right-aligned under the lockup, exactly like the image) */}
       <div
+        className="hero-headline-line-2"
         style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          width: '100%',
-          marginTop: 'clamp(6px, 1.4vw, 20px)',
           lineHeight: 0.98,
         }}
       >
         <span
+          className="hero-word-developer"
           style={{
             fontFamily: 'Inter, system-ui, sans-serif',
-            fontSize: 'clamp(44px, 12vw, 140px)',
             fontWeight: 600,
             letterSpacing: '-0.04em',
             color: '#f8fafc',
@@ -482,7 +475,7 @@ export default function EditorialHero() {
           maxWidth: '1380px',
           margin: '0 auto',
           flex: 1,
-          minHeight: 'clamp(320px, 52vh, 640px)',
+          minHeight: 'clamp(380px, 58vh, 640px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

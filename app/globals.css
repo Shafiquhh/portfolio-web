@@ -553,4 +553,55 @@ textarea:focus {
   animation: emberFlicker 1.8s ease-in-out infinite alternate !important;
 }
 
+/* ── Hero Headline Editorial Typography (Bold on Mobile, Grand on Desktop) ── */
+.hero-headline-line-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.hero-headline-line-2 {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.hero-word-creative {
+  font-size: clamp(56px, 16vw, 76px);
+}
+
+.hero-word-software {
+  font-size: clamp(46px, 13.5vw, 64px);
+}
+
+.hero-word-developer {
+  font-size: clamp(56px, 16vw, 76px);
+}
+
+@media (min-width: 640px) {
+  .hero-headline-line-1 {
+    flex-direction: row;
+    align-items: baseline;
+    gap: clamp(10px, 2.2vw, 36px);
+  }
+
+  .hero-headline-line-2 {
+    margin-top: clamp(6px, 1.4vw, 20px);
+  }
+
+  .hero-word-creative {
+    font-size: clamp(68px, 11vw, 140px);
+  }
+
+  .hero-word-software {
+    font-size: clamp(52px, 8.4vw, 106px);
+  }
+
+  .hero-word-developer {
+    font-size: clamp(68px, 11vw, 140px);
+  }
+}
+
 

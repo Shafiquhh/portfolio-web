@@ -1154,6 +1154,37 @@ export default function StackedProjectDeck() {
 
   const animTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Touch swipe handling for mobile
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
+  const touchStartTimeRef = useRef<number>(0);
+
+  const handleDeckTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+    touchStartTimeRef.current = Date.now();
+  };
+
+  const handleDeckTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
+    const elapsed = Date.now() - touchStartTimeRef.current;
+
+    // Detect intentional horizontal swipe (horizontal movement exceeds vertical and meets threshold)
+    if (Math.abs(deltaX) > Math.abs(deltaY) && (Math.abs(deltaX) > 35 || (Math.abs(deltaX) > 20 && elapsed < 350))) {
+      if (deltaX < 0) {
+        goNext();
+      } else {
+        goPrev();
+      }
+    }
+
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+  };
+
   const activeProject = PROJECTS[currentIndex];
   const nextProject1 = PROJECTS[(currentIndex + 1) % PROJECTS.length];
   const nextProject2 = PROJECTS[(currentIndex + 2) % PROJECTS.length];
@@ -1247,7 +1278,7 @@ export default function StackedProjectDeck() {
         position: 'relative',
         minHeight: '100vh',
         width: '100%',
-        padding: '60px 36px 100px',
+        padding: 'clamp(40px, 6vw, 60px) clamp(16px, 3.5vw, 36px) clamp(60px, 8vw, 100px)',
         boxSizing: 'border-box',
         zIndex: 10,
       }}
@@ -1594,13 +1625,16 @@ export default function StackedProjectDeck() {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* 3D Stack Stage Container */}
+          {/* 3D Stack Stage Container with Mobile Touch Swipe */}
           <div
             className="deck-stage-container"
+            onTouchStart={handleDeckTouchStart}
+            onTouchEnd={handleDeckTouchEnd}
             style={{
               position: 'relative',
               width: '100%',
               height: '560px',
+              touchAction: 'pan-y',
             }}
           >
             {/* ── Background Stacked Box Card 2 (Deepest in stack, pure black box) ── */}
@@ -1806,9 +1840,27 @@ export default function StackedProjectDeck() {
               <span className="sm:inline hidden">{isHovered ? 'HOVERED (PAUSED)' : 'AUTO-CYCLING'}</span>
               <span className="sm:inline hidden" style={{ color: 'rgba(255, 255, 255, 0.2)' }}>|</span>
               <span style={{ color: '#94a3b8' }}>
-                <span className="sm:inline hidden">STAGE </span>{activeProject.order} OF 05
+                <span className="sm:inline hidden">STAGE </span>{activeProject.order} OF 06
               </span>
             </div>
+          </div>
+
+          {/* Mobile Swipe Hint */}
+          <div
+            className="sm:hidden"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              marginTop: '12px',
+              fontFamily: 'JetBrains Mono, monospace',
+              fontSize: '11px',
+              color: '#64748b',
+              letterSpacing: '0.04em',
+            }}
+          >
+            <span>← Swipe card to browse projects →</span>
           </div>
         </div>
       </div>

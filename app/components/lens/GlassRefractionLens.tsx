@@ -101,9 +101,9 @@ export default function GlassRefractionLens({
   const [lensSize, setLensSize] = useState(() => {
     if (typeof window !== 'undefined') {
       if (window.innerWidth < 640) {
-        return Math.min(96, Math.max(82, Math.floor(window.innerWidth * 0.23)));
+        return Math.min(160, Math.max(138, Math.floor(window.innerWidth * 0.38)));
       }
-      if (window.innerWidth < 1024) return 155;
+      if (window.innerWidth < 1024) return 168;
     }
     return LENS_SIZE_DESKTOP;
   });
@@ -199,11 +199,11 @@ export default function GlassRefractionLens({
     const updateDimensions = () => {
       const isMobile = window.innerWidth < 640;
       const isTablet = window.innerWidth >= 640 && window.innerWidth < 1024;
-      // Compact, sleek mobile loupe size (82px - 96px)
+      // Generous, touch-friendly mobile loupe size (138px - 160px)
       const size = isMobile
-        ? Math.min(96, Math.max(82, Math.floor(window.innerWidth * 0.23)))
+        ? Math.min(160, Math.max(138, Math.floor(window.innerWidth * 0.38)))
         : isTablet
-          ? 155
+          ? 168
           : LENS_SIZE_DESKTOP;
       setLensSize(size);
 
@@ -306,9 +306,9 @@ export default function GlassRefractionLens({
       const dy = touchY - currentPos.current.y;
       const dist = Math.hypot(dx, dy);
 
-      // Generous grab radius so touching anywhere on the glass loupe grabs it
+      // Generous grab radius so touching anywhere on or near the glass loupe grabs it easily
       const currentRadius = lensSize / 2;
-      const grabRadius = Math.max(currentRadius * 1.5, currentRadius + 36);
+      const grabRadius = Math.max(currentRadius * 1.8, currentRadius + 50);
 
       if (dist <= grabRadius) {
         isDraggingLens.current = true;
