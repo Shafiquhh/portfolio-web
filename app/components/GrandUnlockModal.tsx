@@ -48,7 +48,7 @@ export default function GrandUnlockModal({
   if (!isOpen || !mounted) return null;
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('shafiquhh@gmail.com');
+    navigator.clipboard.writeText('shaqatwork123@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2400);
   };
@@ -228,7 +228,7 @@ export default function GrandUnlockModal({
           >
             <div>
               <div style={{ color: '#f8fafc', fontSize: '13px', fontWeight: 600 }}>Shafiq</div>
-              <div style={{ color: '#64748b', fontSize: '11px' }}>Software Developer &amp; Builder • India</div>
+              <div style={{ color: '#64748b', fontSize: '11px' }}>shaqatwork123@gmail.com • India</div>
             </div>
 
             <div
